@@ -65,10 +65,18 @@ public class JDAManager extends ListenerAdapter{
     }
 
     @SuppressWarnings("ConstantConditions")
-    public void initializeMessage(){
+    public void startMessage(){
         EmbedBuilder eb = new EmbedBuilder();
         eb.setAuthor("\uD83D\uDC25サーバーが起動しました。");
         eb.setColor(0x00ff00);
+        jda.getTextChannelById(config.getChannelId()).sendMessageEmbeds(eb.build()).queue();
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public void stopMessage(){
+        EmbedBuilder eb = new EmbedBuilder();
+        eb.setAuthor("\uD83D\uDC25サーバーが終了しました。");
+        eb.setColor(0x999999);
         jda.getTextChannelById(config.getChannelId()).sendMessageEmbeds(eb.build()).queue();
     }
 
@@ -84,7 +92,7 @@ public class JDAManager extends ListenerAdapter{
                 String username = (e.getMember() != null && e.getMember().getNickname()!=null) ? e.getMember().getNickname() : e.getAuthor().getName();
                 String formattedMessage = formatMessage(e.getMessage());
                 String mes = "[Discord]<"+username+"> "+formattedMessage;
-                if(!config.getScreen().isEmpty()){
+                if(!config.getScreen().isEmpty() && ForceChatShare.serverStarted){
                     Executor.asyncExecuteScript(new String[]{"screen","-S", config.getScreen(), "-X", "stuff", "say "+mes+"\015"}, (str)->{});
                 }
             }

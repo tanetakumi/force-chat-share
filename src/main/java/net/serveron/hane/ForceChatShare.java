@@ -10,6 +10,7 @@ import java.util.Scanner;
 public class ForceChatShare {
     private static Logger logger;
     public static Logger getLogger() { return logger; }
+    public static boolean serverStarted = true;
 
     public static void main(String[] args) throws Exception {
         logger = LoggerFactory.getLogger(ForceChatShare.class);
@@ -18,8 +19,7 @@ public class ForceChatShare {
         Config config = new Config(configFolder);
 
         JDAManager jdaManager = new JDAManager(config);
-        FileWatcher fileWatcher = new FileWatcher(Path.of(config.getLogFolder()));
-        fileWatcher.register(jdaManager::sendMessage);
+        FileWatcher fileWatcher = new FileWatcher(Path.of(config.getLogFolder()), jdaManager);
         fileWatcher.run();
 
         Thread consoleThread = new Thread(() -> {
