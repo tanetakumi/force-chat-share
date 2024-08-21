@@ -93,7 +93,7 @@ public class FileWatcher {
                 if(newLine.contains("Stopping the server")){
                     jdaManager.stopMessage();
                     ForceChatShare.serverStarted = false;
-                } else if(newLine.contains("For help, type \"help\" or \"?\"")){
+                } else if(newLine.contains("For help, type \"help\"")){
                     jdaManager.startMessage();
                     ForceChatShare.serverStarted = true;
                 } else {
