@@ -45,7 +45,7 @@ public class JDAManager extends ListenerAdapter{
 
     @SuppressWarnings("ConstantConditions")
     public void sendMessage(String message){
-        jda.getTextChannelById(config.getChannelId()).sendMessage(message).queue();
+        jda.getTextChannelById(config.getChannel()).sendMessage(message).queue();
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -53,7 +53,7 @@ public class JDAManager extends ListenerAdapter{
         EmbedBuilder eb = new EmbedBuilder();
         eb.setAuthor(playerName+" が参加しました", null,"https://cravatar.eu/avatar/"+playerName);
         eb.setColor(0x00ff00);
-        jda.getTextChannelById(config.getChannelId()).sendMessageEmbeds(eb.build()).queue();
+        jda.getTextChannelById(config.getChannel()).sendMessageEmbeds(eb.build()).queue();
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -61,7 +61,7 @@ public class JDAManager extends ListenerAdapter{
         EmbedBuilder eb = new EmbedBuilder();
         eb.setAuthor(playerName+" が退出しました", null,"https://cravatar.eu/avatar/"+playerName);
         eb.setColor(0x999999);
-        jda.getTextChannelById(config.getChannelId()).sendMessageEmbeds(eb.build()).queue();
+        jda.getTextChannelById(config.getChannel()).sendMessageEmbeds(eb.build()).queue();
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -69,7 +69,7 @@ public class JDAManager extends ListenerAdapter{
         EmbedBuilder eb = new EmbedBuilder();
         eb.setAuthor("\uD83D\uDC25サーバーが起動しました。");
         eb.setColor(0x00ff00);
-        jda.getTextChannelById(config.getChannelId()).sendMessageEmbeds(eb.build()).queue();
+        jda.getTextChannelById(config.getChannel()).sendMessageEmbeds(eb.build()).queue();
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -77,7 +77,7 @@ public class JDAManager extends ListenerAdapter{
         EmbedBuilder eb = new EmbedBuilder();
         eb.setAuthor("\uD83D\uDC25サーバーが終了しました。");
         eb.setColor(0x999999);
-        jda.getTextChannelById(config.getChannelId()).sendMessageEmbeds(eb.build()).queue();
+        jda.getTextChannelById(config.getChannel()).sendMessageEmbeds(eb.build()).queue();
     }
 
     @Override
@@ -87,7 +87,7 @@ public class JDAManager extends ListenerAdapter{
         }
 
         String id = e.getChannel().getId();
-        if(id.equals(config.getChannelId())){
+        if(id.equals(config.getChannel())){
             if(!e.getAuthor().isBot()){
                 String username = (e.getMember() != null && e.getMember().getNickname()!=null) ? e.getMember().getNickname() : e.getAuthor().getName();
                 String formattedMessage = formatMessage(e.getMessage());
@@ -101,6 +101,7 @@ public class JDAManager extends ListenerAdapter{
 
     private String formatMessage(Message message){
         String text = message.getContentDisplay();
+        text = text.split("\n")[0];
         text = text.replace("(https?://\\S+)(\\s|$)", "(URL)");
 
         if(!message.getAttachments().isEmpty()) {

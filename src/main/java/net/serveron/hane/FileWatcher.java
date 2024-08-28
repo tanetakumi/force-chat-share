@@ -78,7 +78,7 @@ public class FileWatcher {
     }
 
     private final Pattern chatPattern = Pattern.compile(".+:\s(<.+>\s.+)$");
-    // private final Pattern startPattern = Pattern.compile(".+Done\s\\(.+\\)!\sFor\shelp.+$");
+
     private void onDiff(List<String> oldContent, List<String> newContent){
 
         int newLength = newContent.size();

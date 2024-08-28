@@ -3,6 +3,7 @@ package net.serveron.hane;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Scanner;
@@ -11,12 +12,12 @@ public class ForceChatShare {
     private static Logger logger;
     public static Logger getLogger() { return logger; }
     public static boolean serverStarted = true;
+    public static File dataFolder = new File(System.getProperty("user.dir"), "force-chat-share");
 
     public static void main(String[] args) throws Exception {
         logger = LoggerFactory.getLogger(ForceChatShare.class);
 
-        Path configFolder = Paths.get(System.getProperty("user.dir")).resolve("fchatshare");
-        Config config = new Config(configFolder);
+        Config config = new Config(dataFolder);
 
         JDAManager jdaManager = new JDAManager(config);
         FileWatcher fileWatcher = new FileWatcher(Path.of(config.getLogFolder()), jdaManager);

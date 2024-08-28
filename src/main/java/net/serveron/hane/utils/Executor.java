@@ -10,11 +10,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 public class Executor {
-    public static CompletableFuture<Void> asyncExecuteScript(String[] script, Consumer<String> handleMessage){
-        return asyncExecuteScript(script, handleMessage, false);
+    public static void asyncExecuteScript(String[] script, Consumer<String> handleMessage){
+        asyncExecuteScript(script, handleMessage, false);
     }
-    public static CompletableFuture<Void> asyncExecuteScript(String[] script, Consumer<String> handleMessage, boolean unify){
-        return CompletableFuture.runAsync(() -> {
+    public static void asyncExecuteScript(String[] script, Consumer<String> handleMessage, boolean unify){
+        CompletableFuture.runAsync(() -> {
             try {
                 ForceChatShare.getLogger().info(Arrays.toString(script));
                 ProcessBuilder processBuilder = new ProcessBuilder(script);
@@ -33,9 +33,9 @@ public class Executor {
                 while ((line = reader.readLine()) != null) {
                     sb.append(line).append("\n");
 
-                    if(!unify){
+                    if (!unify) {
                         // 前回出力時間から1秒たったら次の出力を実行できる
-                        if(System.currentTimeMillis() - preTime > 1000){
+                        if (System.currentTimeMillis() - preTime > 1000) {
                             // handleMessage.accept(sb.length() > 1023 ? sb.substring(0, 1023) + "...": sb.toString());
                             handleMessage.accept(sb.deleteCharAt(sb.length() - 1).toString());
                             // StringBuilderの要素をすべて破棄、実行した時間に現在の時間を代入
@@ -45,7 +45,7 @@ public class Executor {
                     }
 
                 }
-                if(!sb.isEmpty()) {
+                if (!sb.isEmpty()) {
                     handleMessage.accept(sb.deleteCharAt(sb.length() - 1).toString());
                 }
                 process.waitFor();

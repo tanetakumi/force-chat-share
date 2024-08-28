@@ -1,0 +1,6 @@
+{
+    "token": "<token>",
+    "channel": "<channel id>",
+    "screen": "<screen>",
+    "logFolder": "<log folder>"
+}
