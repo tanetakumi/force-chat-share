@@ -42,5 +42,5 @@ jar {
 }
 
 shadowJar {
-    archiveFileName = "ForceChatShare-1.0.jar"
+    archiveFileName = "ForceChatShare-1.1.jar"
 }

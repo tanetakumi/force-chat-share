@@ -91,7 +91,7 @@ public class JDAManager extends ListenerAdapter{
             if(!e.getAuthor().isBot()){
                 String username = (e.getMember() != null && e.getMember().getNickname()!=null) ? e.getMember().getNickname() : e.getAuthor().getName();
                 String formattedMessage = formatMessage(e.getMessage());
-                String mes = "[Discord]<"+username+"> "+formattedMessage;
+                String mes = "<"+username+"> "+formattedMessage;
                 if(!config.getScreen().isEmpty() && ForceChatShare.serverStarted){
                     Executor.asyncExecuteScript(new String[]{"screen","-S", config.getScreen(), "-X", "stuff", "say "+mes+"\015"}, (str)->{});
                 }
