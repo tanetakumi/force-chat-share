@@ -90,28 +90,32 @@ public class JDAManager extends ListenerAdapter{
         if(id.equals(config.getChannel())){
             if(!e.getAuthor().isBot()){
                 String username = (e.getMember() != null && e.getMember().getNickname()!=null) ? e.getMember().getNickname() : e.getAuthor().getName();
-                String formattedMessage = formatMessage(e.getMessage());
-                String mes = "<"+username+"> "+formattedMessage;
-                if(!config.getScreen().isEmpty() && ForceChatShare.serverStarted){
-                    Executor.asyncExecuteScript(new String[]{"screen","-S", config.getScreen(), "-X", "stuff", "say "+mes+"\015"}, (str)->{});
+                String[] formattedMessage = formatMessage(e.getMessage());
+                for (int i = 0; i < formattedMessage.length; i++) {
+                    String mes = "<"+username+"> "+formattedMessage[i];
+                    if(!config.getScreen().isEmpty() && ForceChatShare.serverStarted){
+                        Executor.asyncExecuteScript(new String[]{"screen","-S", config.getScreen(), "-X", "stuff", "say "+mes+"\015"}, (str)->{});
+                    }
                 }
             }
         }
     }
 
-    private String formatMessage(Message message){
-        String text = message.getContentDisplay();
-        text = text.split("\n")[0];
-        text = text.replace("(https?://\\S+)(\\s|$)", "(URL)");
+    private String[] formatMessage(Message message){
+        String rawText = message.getContentDisplay();
+        if (rawText.length() > 128) {
+            rawText = rawText.substring(0, 127) + "(以下略)";
+        }
+        String[] text = rawText.split("\n");
+        for (int i = 0; i < text.length; i++) {
+            text[i] = text[i].replace("(https?://\\S+)(\\s|$)", "(URL)");
 
-        if(!message.getAttachments().isEmpty()) {
-            text = "(添付ファイル) " + text;
-        }
-        if(message.getReferencedMessage() != null) {
-            text = ">> " + text;
-        }
-        if(text.length() > 128) {
-            text = text.substring(0, 127) + "(以下略)";
+            if(!message.getAttachments().isEmpty()) {
+                text[i] = "(添付ファイル) " + text[i];
+            }
+            if(message.getReferencedMessage() != null) {
+                text[i] = ">> " + text[i];
+            }
         }
         return text;
     }
